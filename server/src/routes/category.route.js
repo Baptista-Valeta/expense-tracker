@@ -1,21 +1,18 @@
-import { Router } from "express";
-
 import categoryController from "../controllers/category.controller.js";
-import { authMiddeware } from "../middlewares/auth.middleware.js";
 
-const router = Router();
-
-// rota para vários registros
-router.route("/api/categories")
-    .all(authMiddeware)
+const categoryRouter = (router, authMiddleware) => {    
+    // rota para vários registros
+    router.route("/api/categories")
+    .all(authMiddleware)
     .post(categoryController.createCategories)
     .get(categoryController.getAllCategories)
+    
+    router.get('/api/categories/statistics', authMiddleware, categoryController.getCategoriesStatistics);
+    
+    // rota para um só registro
+    router.get("/api/categories/:id", authMiddleware, categoryController.getIdCategory);
+    router.put("/api/categories/:id", authMiddleware, categoryController.updateIdCategory)
+    router.delete("/api/categories/:id", authMiddleware, categoryController.deleteIdCategory);
+};
 
-router.get('/api/categories/statistics', authMiddeware, categoryController.getCategoriesStatistics);
-
-// rota para um só registro
-router.get("/api/categories/:id", authMiddeware, categoryController.getIdCategory);
-router.put("/api/categories/:id", authMiddeware, categoryController.updateIdCategory)
-router.delete("/api/categories/:id", authMiddeware, categoryController.deleteIdCategory);
-
-export default router;1
+export default categoryRouter;

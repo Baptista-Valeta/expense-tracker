@@ -9,7 +9,6 @@ router.route("/api/auth/admin")
     .all(authMiddeware)
     .get(getAllUsers)
 
-router.delete('/api/auth/admin/remove/:id', authMiddeware, deleteUser)
-
+router.delete('/api/auth/admin/:id', authMiddeware, deleteUser);
 
 export default router;

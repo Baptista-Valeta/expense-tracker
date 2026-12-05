@@ -1,10 +1,7 @@
-import { Router } from "express";
-
-import { authMiddeware } from "../middlewares/auth.middleware.js";
 import { ExportData } from '../controllers/export.controller.js'
 
-const router = Router();
+const exportRouter = (router, authMiddleware) => {
+   router.get('/api/reports/export', authMiddleware, ExportData);
+};
 
-router.get('/api/reports/export', authMiddeware, ExportData);
-
-export default router;
+export default exportRouter;
