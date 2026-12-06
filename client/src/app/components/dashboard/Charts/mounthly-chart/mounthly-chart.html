@@ -1,5 +1,11 @@
 <div class="chart">
-    <h1 class="fs-2 mb-5" style="color: var(--text-title);">Gastos Mensais</h1>
+    <div class="d-flex gap-3 justify-content-start">
+        <h1 class="fs-2 mb-5" style="color: var(--text-title);">Gastos Mensais</h1>
+        <select name="year" id="year" style="height: 40px;">
+            <option value="">2026</option>
+            <option value="">2027</option>
+        </select>
+    </div>
 
     @if (results()) {
         <ngx-charts-line-chart

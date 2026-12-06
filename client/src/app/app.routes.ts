@@ -10,11 +10,12 @@ import { Transactions } from './components/transactions/transactions';
 import { CategoriesComponent } from './components/categories/categories';
 import { ReportsComponent } from './components/reports/reports';
 import { Profile } from './components/profile/profile';
+import { Home } from './components/home/home';
 
 export const routes: Routes = [
     {
         path: '',
-        redirectTo: 'expense-tracker',
+        redirectTo: 'auth/home',
         pathMatch: 'prefix'
     },
     {
@@ -23,13 +24,18 @@ export const routes: Routes = [
         children: [
             {
                 path: '',
-                redirectTo: 'login',
+                redirectTo: 'home',
                 pathMatch: 'prefix'
+            },
+            {
+                path: 'home',
+                component: Home,
+                title: 'Home'
             },
             {
                 path: 'login',
                 component: Login,
-                title: 'Login'
+                title: 'Login',
             },
             {
                 path: 'register',
