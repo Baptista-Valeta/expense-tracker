@@ -15,6 +15,10 @@ app
 |   |       |___mounthly-chart
 |   |           |___mounthly-chart.html
 |   |           |___mounthly-chart.ts
+|   |___home
+|   |   |___home.css
+|   |   |___home.html
+|   |   |___home.ts
 |   |   
 |   |___layout
 |   |   |___content-layout

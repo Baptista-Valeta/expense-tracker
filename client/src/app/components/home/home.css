@@ -1,4 +1,13 @@
 .home-page {
+  --text: #0f172a;
+  --bg: #ffffff;
+  --primary: #2563eb;
+  --sidebar: #1e3a8a;
+  --border: #e5e7eb;
+  --dashboard: #f8fafc;
+  --receita: #22c55e;
+  --despesas: #ef4444;
+  --layout-border-radius: 15px;
   min-height: 100vh;
   overflow: hidden;
   color: var(--text);

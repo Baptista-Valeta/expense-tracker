@@ -59,7 +59,7 @@ export class Login {
         this.tokenService.setToken(token);
         setTimeout(() => {
           console.log('Navegando para dashboard!');
-          this.routeService.navigate(['dashboard']);
+          this.routeService.navigate(['expense-tracker/dashboard']);
         }, 1500); 
       },
       error: (err) => {
